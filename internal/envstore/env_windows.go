@@ -52,6 +52,18 @@ func set(name, value string, valueType uint32) error {
 	return nil
 }
 
+// Get returns the value of a persistent user-level environment variable.
+func Get(name string) (string, error) {
+	value, _, err := get(name)
+	if errors.Is(err, registry.ErrNotExist) {
+		return "", fmt.Errorf("environment variable %q does not exist", name)
+	}
+	if err != nil {
+		return "", err
+	}
+	return value, nil
+}
+
 // Create creates a persistent user-level environment variable.
 func Create(name, value string) error {
 	_, _, err := get(name)

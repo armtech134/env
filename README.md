@@ -1,6 +1,6 @@
 # env - Windows User Environment Variable CLI
 
-A small Go CLI for creating, editing, appending to, and removing persistent **user-level** Windows environment variables.
+A small Go CLI for reading, creating, editing, appending to, and removing persistent **user-level** Windows environment variables.
 
 ## Commands
 
@@ -8,6 +8,7 @@ A small Go CLI for creating, editing, appending to, and removing persistent **us
 env new NAME VALUE
 env edit NAME VALUE
 env append NAME VALUE
+env get NAME
 env rm NAME
 ```
 
@@ -38,6 +39,7 @@ env new PROJECT_DIR "C:\Projects"
 env edit PROJECT_DIR "D:\Development"
 env append PATH "C:\Projects\bin"
 env append PATH .
+env get PROJECT_DIR
 env rm PROJECT_DIR
 env --help
 ```

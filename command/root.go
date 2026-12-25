@@ -7,6 +7,9 @@ var rootCmd = &cobra.Command{
 	Short:         "Manage Windows user environment variables",
 	SilenceUsage:  true,
 	SilenceErrors: true,
+	CompletionOptions: cobra.CompletionOptions{
+		DisableDefaultCmd: true,
+	},
 }
 
 func Execute() error {
@@ -14,5 +17,5 @@ func Execute() error {
 }
 
 func init() {
-	rootCmd.AddCommand(newCmd, editCmd, appendCmd, rmCmd)
+	rootCmd.AddCommand(newCmd, editCmd, appendCmd, getCmd, rmCmd)
 }
