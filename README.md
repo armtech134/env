@@ -10,6 +10,7 @@ env edit NAME VALUE
 env append NAME VALUE
 env get NAME
 env rm NAME
+env --version
 ```
 
 A value of `.` is interpreted as the current working directory:
@@ -41,6 +42,7 @@ env append PATH "C:\Projects\bin"
 env append PATH .
 env get PROJECT_DIR
 env rm PROJECT_DIR
+env --version
 env --help
 ```
 
